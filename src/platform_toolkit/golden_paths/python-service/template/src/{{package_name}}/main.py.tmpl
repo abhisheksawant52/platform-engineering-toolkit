@@ -1,0 +1,19 @@
+"""FastAPI entrypoint for {{service_name}}."""
+
+from __future__ import annotations
+
+from fastapi import FastAPI
+
+app = FastAPI(title="{{service_name}}")
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    """Liveness probe."""
+    return {"status": "ok"}
+
+
+@app.get("/ready")
+def ready() -> dict[str, str]:
+    """Readiness probe."""
+    return {"status": "ready"}

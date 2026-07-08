@@ -1,0 +1,29 @@
+# {{service_name}}
+
+{{description}}
+
+Scaffolded from the `python-service` golden path by the
+[Platform Engineering Toolkit](https://github.com/abhisheksawant52/platform-engineering-toolkit).
+
+Owner: {{owner}}
+
+## Run locally
+
+```bash
+pip install -e ".[dev]"
+uvicorn {{package_name}}.main:app --reload
+```
+
+## Endpoints
+
+- `GET /health` — liveness probe
+- `GET /ready` — readiness probe
+
+## Catalog
+
+This service is registered in the platform service catalog via
+[`catalog-info.yaml`](catalog-info.yaml). Register it with:
+
+```bash
+idp register --name {{service_name}} --path python-service --owner {{owner}}
+```

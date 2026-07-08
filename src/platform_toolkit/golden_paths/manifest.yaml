@@ -1,0 +1,16 @@
+# Registry of golden-path templates bundled with the Platform Engineering
+# Toolkit. Each entry maps a golden path name to its template directory
+# (relative to this file) and the variables the scaffolder resolves when
+# rendering it into a new service.
+golden_paths:
+  - name: python-service
+    description: >-
+      Minimal, production-shaped Python microservice: src layout,
+      pyproject.toml, Dockerfile, pytest scaffold, and a Backstage-style
+      catalog-info.yaml.
+    template_dir: python-service/template
+    variables:
+      - service_name
+      - package_name
+      - owner
+      - description
